@@ -1,0 +1,120 @@
+{
+  "lang": "es",
+  "title": "Un espacio para conversar",
+  "subtitle": "Tres hojas de conversación para parejas adultas",
+  "intro": "Escribe primero para ti. Comparte solo lo que quieras. Puedes saltarte una pregunta, hacer una pausa o volver más tarde. Hablar de un deseo no te obliga a llegar a un acuerdo ni a llevarlo a la práctica.",
+  "sheets": [
+    {
+      "title": "¿Cómo me siento en nuestra intimidad?",
+      "source": "couple-intimacy-check-in.md",
+      "purpose": "Tómate un momento para pensar en cómo te sientes hoy. Puedes dejar las decisiones para otro día.",
+      "questions": [
+        [
+          "Cómo me he sentido últimamente en nuestra intimidad",
+          ""
+        ],
+        [
+          "Lo que me hace bien o me ayuda en este momento",
+          ""
+        ],
+        [
+          "Lo que extraño, me incomoda o todavía no tengo claro",
+          ""
+        ],
+        [
+          "Cómo me siento al hablar de esto hoy",
+          "Siento curiosidad / Tengo dudas / Me falta energía o prefiero no hablar / Todavía no lo sé"
+        ],
+        [
+          "Lo que me gustaría que pasara más seguido, sin exigirlo",
+          ""
+        ],
+        [
+          "Lo que me gustaría hacer menos o dejar de hacer por un tiempo",
+          ""
+        ],
+        [
+          "Un pequeño gesto que me ayudaría hoy",
+          ""
+        ]
+      ],
+      "note": "Si quieres, puedes contarle a tu pareja cómo te sientes. No hace falta resolverlo todo hoy."
+    },
+    {
+      "title": "¿Qué deseos tenemos en común?",
+      "source": "desire-alignment.md",
+      "purpose": "Piensa en los deseos que comparten, en lo que cada quien quiere por su lado y en lo que te da curiosidad.",
+      "questions": [
+        [
+          "Lo que sé que quiero en este momento",
+          ""
+        ],
+        [
+          "Lo que me da curiosidad o me genera dudas",
+          ""
+        ],
+        [
+          "Lo que por ahora prefiero no hacer",
+          ""
+        ],
+        [
+          "Lo que significa «Quizás» para mí hoy",
+          "Necesito saber más / Necesito tiempo / Depende del momento / Depende de cómo me lo propongan / Solo quiero hablarlo"
+        ],
+        [
+          "Lo que me ayuda a sentir que mi pareja y yo nos entendemos",
+          ""
+        ],
+        [
+          "Lo que hace más difícil que nos entendamos",
+          ""
+        ],
+        [
+          "Una pregunta que me gustaría explorar con mi pareja",
+          ""
+        ]
+      ],
+      "note": "Decir «Quizás» deja abierta la conversación. No implica consentimiento. Puedes decir «No» sin dar explicaciones."
+    },
+    {
+      "title": "Antes de hablar de lo que deseo",
+      "source": "before-talking-about-desire.md",
+      "purpose": "Si te cuesta hablar de un tema, puedes empezar por escribir lo que quieres decir.",
+      "questions": [
+        [
+          "Lo que espero de esta conversación",
+          ""
+        ],
+        [
+          "Lo que me da un poco de miedo",
+          ""
+        ],
+        [
+          "Lo que necesito para sentirme a salvo",
+          "Un tono tranquilo / Poder hacer una pausa / Dejar las decisiones para después / Privacidad / Palabras de apoyo"
+        ],
+        [
+          "Lo que me gustaría decir en una frase sencilla",
+          ""
+        ],
+        [
+          "Lo que no estoy pidiendo",
+          ""
+        ],
+        [
+          "Qué me ayudaría si la conversación se complica",
+          "Hacer una pausa / Hablar otro día / Seguir por escrito / Cambiar de tema"
+        ],
+        [
+          "Una frase para cerrar la conversación",
+          ""
+        ]
+      ],
+      "note": "Si prefieres, puedes guardar esta hoja para ti. Tú eliges qué compartir."
+    }
+  ],
+  "footer": "Yes · No · Maybe | Una conversación a tu ritmo",
+  "cta": "Para jugar en pareja, visita www.yes-no-maybe.app/es",
+  "privacy": "Este PDF no recopila tus respuestas.",
+  "licenseLabel": "Fuentes y licencia MIT"
+}

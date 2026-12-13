@@ -5,6 +5,10 @@ from io import BytesIO
 from pathlib import Path
 from xml.sax.saxutils import escape
 from pypdf import PdfWriter
+from reportlab.graphics import renderPDF
+from reportlab.graphics.barcode.qr import QrCodeWidget
+from reportlab.graphics.shapes import Drawing
+from reportlab.lib.units import mm
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -21,7 +25,12 @@ MUTED = HexColor("#63556A")
 ACCENT = HexColor("#9E315D")
 LINE = HexColor("#D8CCD9")
 WRITING_LINE_GAP = 24
-SITE_UTM = "?utm_source=conversation_kit&utm_medium=pdf&utm_campaign=printable_kit"
+QR_SIZE = 30 * mm  # Includes a four-module quiet zone on each side.
+QR_BOTTOM = 52
+
+def game_url(language, medium):
+    return (f"https://www.yes-no-maybe.app/{language}?utm_source=conversation_kit"
+            f"&utm_medium={medium}&utm_campaign=printable_kit")
 
 def fonts():
     options = [
@@ -80,14 +89,24 @@ def build(data):
             for offset in (WRITING_LINE_GAP, 2 * WRITING_LINE_GAP):
                 pdf.line(MARGIN+13, top-offset, WIDTH-MARGIN, top-offset)
             top -= 2 * WRITING_LINE_GAP + 17
-        top = paragraph(pdf, sheet["note"], MARGIN, top-3, 9, ACCENT)
-        if index == len(data["sheets"]):
+        last_page = index == len(data["sheets"])
+        text_width = WIDTH - 2 * MARGIN
+        if last_page:
+            assert top + 17 > QR_BOTTOM + QR_SIZE, "Writing lines overlap QR code"
+            text_width -= QR_SIZE + 8
+        top = paragraph(pdf, sheet["note"], MARGIN, top-3, 9, ACCENT, width=text_width)
+        if last_page:
+            qr = Drawing(QR_SIZE, QR_SIZE)
+            qr.add(QrCodeWidget(game_url(data["lang"], "qr"), barLevel="M",
+                                barWidth=QR_SIZE, barHeight=QR_SIZE, barBorder=4))
+            renderPDF.draw(qr, pdf, WIDTH - MARGIN - QR_SIZE, QR_BOTTOM)
             start = top - 12
-            top = paragraph(pdf, data["cta"], MARGIN, start, 10, ACCENT, True)
-            pdf.linkURL("https://www.yes-no-maybe.app/"+data["lang"]+SITE_UTM,
-                        (MARGIN, top-2, MARGIN+pdf.stringWidth(data["cta"], "KitBold", 10), start+2))
-            top = paragraph(pdf, data["privacy"], MARGIN, top-4, 8.5, MUTED)
-        assert top > 65, "Worksheet text overlaps footer: "+sheet["title"]
+            link_width = pdf.stringWidth(data["cta"], "KitBold", 10)
+            assert link_width <= text_width, "Link overlaps QR code"
+            top = paragraph(pdf, data["cta"], MARGIN, start, 10, ACCENT, True, width=text_width)
+            pdf.linkURL(game_url(data["lang"], "pdf"), (MARGIN, top-2, MARGIN+link_width, start+2))
+            top = paragraph(pdf, data["privacy"], MARGIN, top-4, 8.5, MUTED, width=text_width)
+        assert top > (55 if last_page else 65), "Worksheet text overlaps footer: "+sheet["title"]
         footer(pdf, data, index)
         pdf.showPage()
     pdf.save()
@@ -99,5 +118,5 @@ def build(data):
 
 if __name__ == "__main__":
     fonts()
-    for language in ("en", "fr"):
+    for language in ("en", "fr", "es"):
         build(json.loads((ROOT/"distribution"/("kit."+language+".json")).read_text()))
