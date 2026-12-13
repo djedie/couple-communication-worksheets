@@ -4,7 +4,7 @@ Ce dépôt rassemble des feuilles de conversation et des inventaires Oui / Non /
 
 ## Kit de conversation prêt à partager
 
-Pour commencer sans liste de pratiques sexuelles, utilisez le [kit de conversation imprimable](distribution/README.md) : trois feuilles existantes adaptées pour impression, en français et en anglais, avec la licence MIT d’origine.
+Le [kit de conversation imprimable](distribution/README.md) rassemble trois feuilles sans liste de pratiques sexuelles. Téléchargez le PDF en [français](distribution/couples-conversation-kit-fr.pdf), en [anglais](distribution/couples-conversation-kit-en.pdf) ou en [espagnol](distribution/couples-conversation-kit-es.pdf). Chaque version contient la licence MIT d’origine.
 
 Les inventaires Oui / Non / Peut-être ci-dessous abordent des sujets sexuels explicites. Choisissez la ressource qui convient à votre public ; leur contenu diffère de la sélection du kit.
 
