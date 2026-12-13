@@ -114,9 +114,7 @@
     }
   ],
   "footer": "Yes · No · Maybe | Une conversation à votre rythme",
-  "licenseTitle": "Sources et réutilisation",
-  "licenseIntro": "Adaptation de trois feuilles existantes du dépôt Couple Communication Worksheets. La notice de copyright et la licence MIT d’origine figurent ci-dessous. Les inventaires explicites Oui/Non/Peut-être ne font pas partie de cette sélection.",
   "cta": "Pour explorer ensemble avec le jeu : www.yes-no-maybe.app/fr",
-  "sourceLabel": "Feuilles d’origine",
-  "translation": "Traduction française et adaptation pour impression. Ce PDF ne collecte aucune réponse."
+  "privacy": "Ce PDF ne collecte aucune réponse.",
+  "licenseLabel": "Sources et licence MIT"
 }

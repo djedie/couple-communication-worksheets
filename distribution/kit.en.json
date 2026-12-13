@@ -114,9 +114,7 @@
     }
   ],
   "footer": "Yes · No · Maybe | Conversation, at your own pace",
-  "licenseTitle": "Sources and reuse",
-  "licenseIntro": "Adapted from three existing worksheets in the Couple Communication Worksheets repository. The original copyright and MIT License are reproduced below. The explicit Yes/No/Maybe activity inventories are not part of this selection.",
   "cta": "For a game to explore together: www.yes-no-maybe.app/en",
-  "sourceLabel": "Source worksheets",
-  "translation": "English edition adapted for print. No answers are collected by this PDF."
+  "privacy": "This PDF collects no answers.",
+  "licenseLabel": "Sources and MIT License"
 }

@@ -18,11 +18,11 @@ No email address or account is needed to use these static files. No worksheet an
 - [Desire alignment](../worksheets/desire-alignment.md)
 - [Before talking about desire](../worksheets/before-talking-about-desire.md)
 
-The English edition lightly adapts headings for print. The French edition translates the same questions. Both add a short introduction and retain the full original license. These are paper worksheets; they do not reproduce the app's server-side matching or confidentiality behavior.
+The English edition lightly adapts headings for print. The French edition translates the same questions. Each PDF includes the original MIT license as an embedded file named `LICENSE.txt`. The footer links back to these sources. These are paper worksheets; they do not reproduce the app's server-side matching or confidentiality behavior.
 
 ## Rebuild
 
-Install ReportLab, then run python3 scripts/build_distribution_pdfs.py. The script uses Arial on macOS or DejaVu Sans on Linux; set PDF_FONT_REGULAR and PDF_FONT_BOLD to select other TTF fonts. Inspect every rendered page after changing the JSON sources.
+Install ReportLab and pypdf, then run `python3 scripts/build_distribution_pdfs.py`. Alternatively, run `uv run --with reportlab --with pypdf python scripts/build_distribution_pdfs.py`. The script uses Arial on macOS or DejaVu Sans on Linux; set PDF_FONT_REGULAR and PDF_FONT_BOLD to select other TTF fonts. Inspect every rendered page after changing the JSON sources.
 
 ## Publisher blurb
 

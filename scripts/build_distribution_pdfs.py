@@ -1,8 +1,10 @@
 """Build printable adaptations of existing worksheets without collecting answers."""
 import json
 import os
+from io import BytesIO
 from pathlib import Path
 from xml.sax.saxutils import escape
+from pypdf import PdfWriter
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -48,12 +50,19 @@ def footer(pdf, data, number):
     pdf.line(MARGIN, 45, WIDTH-MARGIN, 45)
     paragraph(pdf, data["footer"], MARGIN, 34, size=8, color=MUTED)
     pdf.setFont("Kit", 8)
+    notice = "© 2026 Djedie · " + data["licenseLabel"]
+    right = WIDTH - MARGIN - 25
+    pdf.setFillColor(ACCENT)
+    pdf.drawRightString(right, 25, notice)
+    pdf.linkURL("https://github.com/djedie/couple-communication-worksheets/blob/main/distribution/README.md",
+                (right-pdf.stringWidth(notice, "Kit", 8), 22, right, 35))
     pdf.setFillColor(MUTED)
     pdf.drawRightString(WIDTH-MARGIN, 25, str(number))
 
 def build(data):
     target = ROOT / "distribution" / ("couples-conversation-kit-" + data["lang"] + ".pdf")
-    pdf = canvas.Canvas(str(target), pagesize=A4, pageCompression=1, invariant=1)
+    pages = BytesIO()
+    pdf = canvas.Canvas(pages, pagesize=A4, pageCompression=1, invariant=1)
     pdf.setTitle(data["title"])
     pdf.setAuthor("Yes · No · Maybe")
     for index, sheet in enumerate(data["sheets"], 1):
@@ -72,25 +81,20 @@ def build(data):
                 pdf.line(MARGIN+13, top-offset, WIDTH-MARGIN, top-offset)
             top -= 2 * WRITING_LINE_GAP + 17
         top = paragraph(pdf, sheet["note"], MARGIN, top-3, 9, ACCENT)
+        if index == len(data["sheets"]):
+            start = top - 12
+            top = paragraph(pdf, data["cta"], MARGIN, start, 10, ACCENT, True)
+            pdf.linkURL("https://www.yes-no-maybe.app/"+data["lang"]+SITE_UTM,
+                        (MARGIN, top-2, MARGIN+pdf.stringWidth(data["cta"], "KitBold", 10), start+2))
+            top = paragraph(pdf, data["privacy"], MARGIN, top-4, 8.5, MUTED)
         assert top > 65, "Worksheet text overlaps footer: "+sheet["title"]
         footer(pdf, data, index)
         pdf.showPage()
-    top = paragraph(pdf, data["licenseTitle"], MARGIN, HEIGHT-45, 23, INK, True)
-    top = paragraph(pdf, data["licenseIntro"], MARGIN, top-17, 10)
-    top = paragraph(pdf, data["translation"], MARGIN, top-12, 10, MUTED)
-    top = paragraph(pdf, data["cta"], MARGIN, top-18, 11, ACCENT, True)
-    pdf.linkURL("https://www.yes-no-maybe.app/"+data["lang"]+SITE_UTM, (MARGIN,top-3,WIDTH-MARGIN,top+17))
-    top = paragraph(pdf, data["sourceLabel"], MARGIN, top-23, 11, INK, True)
-    for sheet in data["sheets"]:
-        top = paragraph(pdf, sheet["source"], MARGIN, top-6, 8.5, MUTED)
-    top = paragraph(pdf, "github.com/djedie/couple-communication-worksheets", MARGIN, top-10, 8.5, MUTED)
-    pdf.linkURL("https://github.com/djedie/couple-communication-worksheets", (MARGIN,top-3,WIDTH-MARGIN,top+13))
-    for block in (ROOT/"LICENSE").read_text().strip().split("\n\n"):
-        top = paragraph(pdf, " ".join(block.splitlines()), MARGIN, top-12, 8.5, MUTED)
-    assert top > 65, "License text overlaps footer"
-    footer(pdf, data, 4)
-    pdf.showPage()
     pdf.save()
+    pages.seek(0)
+    writer = PdfWriter(clone_from=pages)
+    writer.add_attachment("LICENSE.txt", (ROOT / "LICENSE").read_bytes())
+    writer.write(str(target))
     print(target.name)
 
 if __name__ == "__main__":
